@@ -3,9 +3,9 @@
 Maintained by `knowledge-refresh`. Status as of the date shown. Source: Microsoft Learn
 *What's new* unless noted. Always re-check before you commit a client design to a feature.
 
-| Feature | Status (as of 2026-10-15) | Since | Notes |
+| Feature | Status (as of 2026-11-30) | Since | Notes |
 |---|---|---|---|
-| New experience / GitHub Copilot harness | Production-ready preview | Jun 2026 | Enhanced orchestration runtime alongside the standard harness |
+| New experience / Microsoft Copilot harness (renamed from "GitHub Copilot harness") | Production-ready preview | Jun 2026 | Enhanced orchestration runtime alongside the standard harness |
 | Skills (SKILL.md + scripts + assets) | Harness feature | Jun 2026 | Reusable, exportable; Python runtime with 50+ packages (Devaney, Aug 2026) |
 | Memory | Harness feature | Jun 2026 | Per-user persistent context |
 | Work IQ | Harness feature / preview | Mar–Aug 2026 | Grounds agents in M365 mail, calendar, files and chats |
@@ -13,6 +13,20 @@ Maintained by `knowledge-refresh`. Status as of the date shown. Source: Microsof
 | Agent-to-agent (A2A) protocol | GA | Apr 2026 | |
 | Workflow / MCP server as a tool (harness) | Preview | Jul 2026 | |
 | Entra Agent ID auto-created for every agent | Mandatory | Jul 2026 | Can't opt out |
+| Customer Conversation harness | Preview | Oct 2026 | Speech/chat sub-agents with human escalation; Copilot Credits billing |
+| Upgrade standard-harness agent to Microsoft Copilot harness | Preview | Oct 2026 | Migration report; topics rebuilt as skills/workflows |
+| MCP and A2A publication channels | Preview | Oct 2026 | Entra ID auth |
+| Agent's own account (Entra ID, mailbox, Teams) | Preview | Oct 2026 | |
+| Event/schedule triggers for autonomous agents | Preview | Oct 2026 | |
+| Marketplace-shared skills | Preview | Oct 2026 | |
+| Copilot Studio MCP (VS Code, Copilot CLI) | Live | Oct 2026 | |
+| Work IQ default on new Microsoft Copilot harness agents | GA | Oct 2026 | Write operations on by default |
+| OneDrive for Business knowledge; admin knowledge-source restrictions | Live | Oct 2026 | |
+| Connected agents: Foundry / M365 Agents SDK; A2A connected (preview) | Live / preview | Oct 2026 | |
+| GPT-5.5 Chat default (standard harness); Claude Opus 4.8 GA | Live | Oct 2026 | Model pin for 30 days after default change |
+| Privacy statement link | Preview | Oct 2026 | |
+| WhatsApp (ACS channel) closed to new agents | Retired for new | 23 Oct 2026 | |
+| Agent hooks (pre-tool-use etc.) | Status unconfirmed | Nov 2026 | Devaney tutorial; not yet on Learn What's new |
 | Real-time voice agents | Preview (digital messaging) | Apr–Jul 2026 | |
 | Usage-based billing in Copilot Credits | Live | Aug 2026 | Use the agent usage estimator |
 | Microsoft Agent 365 governance | Live | Aug 2026 | |
@@ -36,6 +50,10 @@ Maintained by `knowledge-refresh`. Status as of the date shown. Source: Microsof
 ## Devaney build patterns (recent)
 | Date | Pattern | Link |
 |---|---|---|
+| 2026-11-29 | Agent 365 governance of non-Microsoft agents (Ignite talk; concept only) | https://www.matthewdevaney.com/turn-shadow-agents-into-governed-coworkers-with-agent-365/ |
+| 2026-11-22 | M365 Agents Toolkit: MCP server to declarative agent | https://www.matthewdevaney.com/m365-agents-toolkit-connect-mcp-server-to-declarative-agent/ |
+| 2026-11-09 | Agent hooks: pre-tool-use allow-list workflow | https://www.matthewdevaney.com/how-to-use-agent-hooks-in-copilot-studio/ |
+| 2026-10-26 | M365 Agents Toolkit: custom API (OpenAPI) on an agent | https://www.matthewdevaney.com/m365-agents-toolkit-add-a-custom-api-to-an-agent/ |
 | 2026-10-11 | Extract node: document fields into a SharePoint library | https://www.matthewdevaney.com/how-to-extract-data-from-pdfs-word-excel-in-copilot-studio/ |
 | 2026-09-27 | Human review on AI decisions with an audit trail | https://www.matthewdevaney.com/copilot-studio-ask-for-human-review-on-ai-decisions/ |
 | 2026-09-13 | Multi-agent workflows: narrow agents, parallel branches, deterministic rules | https://www.matthewdevaney.com/how-to-build-multi-agent-workflows-in-copilot-studio/ |
