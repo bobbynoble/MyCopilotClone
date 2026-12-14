@@ -5,7 +5,7 @@ description: Design and build Microsoft Copilot Studio agents and workflows — 
 
 # Copilot Studio Builder
 
-Last refreshed: 2026-10-15 (see `knowledge/updates/`). The platform changes monthly. Mark
+Last refreshed: 2026-12-14 (see `knowledge/updates/`). The platform changes monthly. Mark
 preview features `(preview)`, and check Microsoft Learn's *What's new* before you commit a client
 design to a feature. Detailed feature notes are in `knowledge/features.md`.
 
@@ -14,7 +14,7 @@ design to a feature. Detailed feature notes are in `knowledge/features.md`.
 |---|---|
 | Purpose & audience | |
 | Shape | Conversational agent / autonomous agent / **workflow** (deterministic, with agent steps) / multi-agent |
-| Harness | **GitHub Copilot harness** (new experience: skills, memory, Work IQ, MCP/workflow tools; production-ready preview) vs **standard harness** (classic topics-heavy, GA). Pick the standard harness for GA-only client requirements. |
+| Harness | **Microsoft Copilot harness** (formerly called the GitHub Copilot harness; skills, memory, Work IQ, MCP/workflow tools, task agents. Still labelled production-ready preview in Learn; memory and Work IQ are now GA) vs **standard harness** (classic topics-heavy, GA, default model GPT-5.5 Chat) vs **Customer Conversation harness** (preview; voice and chat contact-centre agents with human escalation). Pick the standard harness for GA-only client requirements. An agent can be upgraded from standard to the Microsoft Copilot harness (preview); review the migration report. |
 | Model | Default unless there's a reason. Options include GPT-5.x and Claude models; check data-residency for external models |
 | Channels | Teams / M365 Copilot / web (Entra SSO) / SMS / voice |
 | Knowledge | SharePoint, Dataverse tables, Azure SQL, files, websites, Fabric IQ / Foundry IQ (preview), Work IQ |
@@ -61,16 +61,18 @@ Write agent instructions under these headings: **Role**, **Scope** (what it does
 - **Prompt node.** A single AI call for translation or extraction, where a full agent is overkill.
 - **Copilot node (preview).** Runs an M365 Copilot / Cowork task grounded in the connected
   user's M365 data.
+- **Success criteria for inline agents (preview).** Define pass criteria for agents inside a workflow and track pass rates over time.
 - Long-running agent flows: use **asynchronous responses** to get past the two-minute limit.
+- **Agent hooks.** A hook attaches a workflow to a point in the agent's run (conversation start, prompt submitted, pre-tool use). A pre-tool hook can allow or deny a call, with a reason, after inspecting the planned parameters. Use it as a guardrail, for example an allow-list of SharePoint list IDs (held in environment variables, not hardcoded). Filter on the tool name so it only fires where needed. Learn's *What's new* doesn't list hooks, so confirm status before promising it to a client.
 
-## 6. Skills (GitHub Copilot harness)
+## 6. Skills (Microsoft Copilot harness)
 - A skill is a zip with `SKILL.md`, `scripts/` (Python, run in the agent runtime) and `assets/`
   at the root, not nested in a folder. Use one for reusable expertise, or for file generation and
   processing that connectors can't do (Word/Excel/PDF output, charts).
 - Review the generated SKILL.md and code line by line. Specify file naming, paths and output
   behaviour precisely. Test with both complete and incomplete inputs so the agent asks for missing
   details before running the script.
-- A skill can be reused across agents and exported as Markdown or a package.
+- A skill can be reused across agents and exported as Markdown or a package. Marketplace-shared skills can be browsed and shared with people or the organisation (preview); treat third-party skills as untrusted code and review them first.
 
 ## 7. Knowledge
 - Prefer curated, single-domain sources. Use SharePoint metadata filters to target current documents.
@@ -79,16 +81,22 @@ Write agent instructions under these headings: **Role**, **Scope** (what it does
 - Fetch reference lists at runtime (e.g. Get items) rather than hardcoding them in prompts, so one
   list stays the single source of truth.
 - Turn citations on. SharePoint knowledge respects the signed-in user's permissions.
-- **Memory** (preview-era harness feature) stores per-user preferences, so consider privacy before enabling it.
+- **Memory** (GA, rolling out; may still be preview in some regions) stores per-user preferences, so consider privacy before enabling it.
+- Admins can restrict which knowledge source types makers may add (local files, SharePoint/OneDrive, public websites). OneDrive for Business is now a knowledge source, with Purview sensitivity label support.
 
 ## 8. Tools
 - Agent flows and workflows: follow `powerautomate-standards`.
-- MCP servers: prefer certified or well-maintained servers, and scope them to the minimum operations.
+- MCP servers: prefer certified (certification is in preview) or well-maintained servers, and scope them to the minimum operations.
+- Task agents (Microsoft Copilot harness): delegate focused research, analysis or review without building a connected agent per job.
+- Publishing: agents can be exposed as an MCP server or A2A agent (preview, Entra ID auth), and external A2A / Foundry / M365 Agents SDK agents can be connected (A2A connected agents preview). Copilot Studio MCP lets VS Code or GitHub Copilot CLI create, test and monitor agents.
+- Declarative agents (M365 Agents Toolkit, pro-code): add an MCP server (none / OAuth dynamic / OAuth static registration) or a custom API via an OpenAPI 3.0 file with an API-key security scheme. Keep keys in the toolkit's secure store, never in the spec. Provision to personal scope for Dev testing.
+- Autonomous agents: event triggers (preview) and an agent's own Entra account and mailbox (preview). Treat the agent account as a privileged identity.
 - Connector tools: add only the operations needed, each with a description.
 - Computer use (GA): only where no API exists. Use pooled Cloud PCs, built-in credentials and audit logging.
 
 ## 9. ALM
 - Build inside a solution with environment variables and connection references.
+- New agents keep their current model for up to 30 days after a default-model upgrade; use that window to re-run evaluations.
 - Use a display-name suffix per environment so Dev, Test and Prod agents can be told apart (preview).
 - Deploy with pipelines or `pac solution export/import`. Use `pac copilot list` to inspect agents.
 - The VS Code Copilot Studio extension (GA) supports source-controlled authoring.
@@ -97,6 +105,7 @@ Write agent instructions under these headings: **Role**, **Scope** (what it does
 - Use **agent evaluations** (GA): at least 20 test cases covering the happy path, edge cases,
   out-of-scope, ambiguous and adversarial/prompt-injection inputs, each tool, and **multi-turn** conversations.
 - Add the **content safety** test method for customer-facing agents.
+- Practical set-up (Devaney, Dec 2026): import a CSV test set (question + expected response; `#` lines are ignored), use the **compare meaning** method with a pass mark of about 70/100, run as a named test user, and re-run after any change to instructions or knowledge. Keep the master question list in a document so it's maintainable.
 - Compare versions side by side before you publish, and automate evaluations through the connector
   or REST API in CI/CD.
 - After go-live, review analytics, themes, user questions/reactions and transcripts, then feed
@@ -104,7 +113,9 @@ Write agent instructions under these headings: **Role**, **Scope** (what it does
 
 ## 11. Governance checklist
 - DLP allows the connectors and MCP servers used.
-- Entra Agent ID and Conditional Access are in place. Onboard to Agent 365 where the tenant uses it.
+- Entra Agent ID and Conditional Access are in place. Onboard to Agent 365 where the tenant uses it (it can also govern agents built on other platforms, with management in M365 admin, Entra, Purview and Defender).
 - Image rendering and embedded-URL controls are set for the environment.
+- Sharing controls for agents with embedded maker credentials are configured per environment (they don't unshare existing agents).
+- Knowledge-source restrictions and a privacy statement link (preview) are set where needed.
 - External model data-residency is accepted by the client.
 - Owners, support contact, credit budget and maintenance plan are documented.
