@@ -28,6 +28,7 @@ Flows are JSON under `Workflows/`. Copilot Studio agents appear under `bots/` an
 - [ ] Environment variables used for config; no hardcoded URLs/emails/IDs
 - [ ] Connection references for every connector; sensibly named
 - [ ] Security roles included where needed
+- [ ] Shared components have a named owning solution; dependencies are deliberate (ship, prerequisite or other solution), not one giant solution
 
 ### Power Apps (see `powerapps-standards`)
 - [ ] Control and variable naming conventions
@@ -47,6 +48,7 @@ Flows are JSON under `Workflows/`. Copilot Studio agents appear under `bots/` an
 - [ ] Topic/tool descriptions are specific and non-overlapping
 - [ ] Authentication configured appropriately
 - [ ] Test/evaluation set exists and passes
+- [ ] Hooks (if used) take allowed values from environment variables
 
 ## Report format
 | Severity | Component | Issue | Fix |
@@ -57,6 +59,8 @@ Lead with blocking issues; finish with a short summary and recommended next step
 
 ## Deployment
 - Dev: unmanaged. Test/Prod: **managed** solutions only.
+- Test the managed build in a separate, representative environment; test **upgrades** from the existing version, not only clean installs; test security by persona, not just as admin.
+- Automate last, once solution boundaries, dependencies and configuration are settled.
 - Prefer Power Platform Pipelines or GitHub Actions / Azure DevOps (Power Platform Build Tools).
 - Use a deployment settings file for env var values + connection references:
   `pac solution create-settings --solution-zip <zip> --settings-file settings.json`
