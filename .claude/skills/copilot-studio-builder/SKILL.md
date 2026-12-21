@@ -5,7 +5,7 @@ description: Design and build Microsoft Copilot Studio agents and workflows — 
 
 # Copilot Studio Builder
 
-Last refreshed: 2026-10-15 (see `knowledge/updates/`). The platform changes monthly. Mark
+Last refreshed: 2026-12-21 (see `knowledge/updates/`). The platform changes monthly. Mark
 preview features `(preview)`, and check Microsoft Learn's *What's new* before you commit a client
 design to a feature. Detailed feature notes are in `knowledge/features.md`.
 
@@ -14,7 +14,7 @@ design to a feature. Detailed feature notes are in `knowledge/features.md`.
 |---|---|
 | Purpose & audience | |
 | Shape | Conversational agent / autonomous agent / **workflow** (deterministic, with agent steps) / multi-agent |
-| Harness | **GitHub Copilot harness** (new experience: skills, memory, Work IQ, MCP/workflow tools; production-ready preview) vs **standard harness** (classic topics-heavy, GA). Pick the standard harness for GA-only client requirements. |
+| Harness | **Microsoft Copilot harness** (new experience, previously labelled "GitHub Copilot harness" in our notes: skills, memory, Work IQ, task agents, MCP/workflow tools; production-ready preview) vs **standard harness** (classic topics-heavy, GA) vs **Customer Conversation harness** (GA: speech/chat customer service with escalation to humans). Pick the standard harness for GA-only client requirements. An upgrade tool for standard → Microsoft Copilot harness exists (preview); review its migration report. |
 | Model | Default unless there's a reason. Options include GPT-5.x and Claude models; check data-residency for external models |
 | Channels | Teams / M365 Copilot / web (Entra SSO) / SMS / voice |
 | Knowledge | SharePoint, Dataverse tables, Azure SQL, files, websites, Fabric IQ / Foundry IQ (preview), Work IQ |
@@ -63,14 +63,14 @@ Write agent instructions under these headings: **Role**, **Scope** (what it does
   user's M365 data.
 - Long-running agent flows: use **asynchronous responses** to get past the two-minute limit.
 
-## 6. Skills (GitHub Copilot harness)
+## 6. Skills (Microsoft Copilot harness)
 - A skill is a zip with `SKILL.md`, `scripts/` (Python, run in the agent runtime) and `assets/`
   at the root, not nested in a folder. Use one for reusable expertise, or for file generation and
   processing that connectors can't do (Word/Excel/PDF output, charts).
 - Review the generated SKILL.md and code line by line. Specify file naming, paths and output
   behaviour precisely. Test with both complete and incomplete inputs so the agent asks for missing
   details before running the script.
-- A skill can be reused across agents and exported as Markdown or a package.
+- A skill can be reused across agents and exported as Markdown or a package. Marketplace-shared skills (preview) can be added or shared org-wide; review any third-party skill as code before adding it.
 
 ## 7. Knowledge
 - Prefer curated, single-domain sources. Use SharePoint metadata filters to target current documents.
@@ -79,12 +79,15 @@ Write agent instructions under these headings: **Role**, **Scope** (what it does
 - Fetch reference lists at runtime (e.g. Get items) rather than hardcoding them in prompts, so one
   list stays the single source of truth.
 - Turn citations on. SharePoint knowledge respects the signed-in user's permissions.
-- **Memory** (preview-era harness feature) stores per-user preferences, so consider privacy before enabling it.
+- **Memory** (GA, rolling out; may be preview in some regions) stores per-user preferences, so consider privacy before enabling it.
+- Admins can restrict which knowledge source types makers may add (files, SharePoint/OneDrive, websites). Check this before designing around a source.
 
 ## 8. Tools
 - Agent flows and workflows: follow `powerautomate-standards`.
 - MCP servers: prefer certified or well-maintained servers, and scope them to the minimum operations.
 - Connector tools: add only the operations needed, each with a description.
+- **Agent hooks** (check status in Learn before committing): a workflow that runs on an agent event, e.g. before a tool call, and returns allow/deny with a reason. Use it where instructions alone can't guarantee behaviour, such as limiting an MCP tool to approved SharePoint lists. Take allowed IDs from environment variables, not hardcoded values, and test the deny path.
+- Autonomous agents can use event/scheduled **triggers** (preview) and their own account (preview). Expose an agent to other clients through MCP/A2A channels (preview).
 - Computer use (GA): only where no API exists. Use pooled Cloud PCs, built-in credentials and audit logging.
 
 ## 9. ALM
@@ -94,7 +97,7 @@ Write agent instructions under these headings: **Role**, **Scope** (what it does
 - The VS Code Copilot Studio extension (GA) supports source-controlled authoring.
 
 ## 10. Testing and evaluation (always)
-- Use **agent evaluations** (GA): at least 20 test cases covering the happy path, edge cases,
+- Use **agent evaluations** (GA). Import a CSV test set (question + expected response or assertion), prefer the *compare meaning* method with a pass mark around 70/100, and review every failing row, since a failure may be a knowledge-source gap rather than an agent fault. Aim for: at least 20 test cases covering the happy path, edge cases,
   out-of-scope, ambiguous and adversarial/prompt-injection inputs, each tool, and **multi-turn** conversations.
 - Add the **content safety** test method for customer-facing agents.
 - Compare versions side by side before you publish, and automate evaluations through the connector
@@ -104,7 +107,8 @@ Write agent instructions under these headings: **Role**, **Scope** (what it does
 
 ## 11. Governance checklist
 - DLP allows the connectors and MCP servers used.
-- Entra Agent ID and Conditional Access are in place. Onboard to Agent 365 where the tenant uses it.
+- Entra Agent ID and Conditional Access are in place. Onboard to Agent 365 where the tenant uses it (it can also cover non-Microsoft agents).
+- Sharing controls for agents with embedded maker credentials are set for the environment.
 - Image rendering and embedded-URL controls are set for the environment.
 - External model data-residency is accepted by the client.
 - Owners, support contact, credit budget and maintenance plan are documented.
