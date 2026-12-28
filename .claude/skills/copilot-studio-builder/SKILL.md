@@ -5,7 +5,7 @@ description: Design and build Microsoft Copilot Studio agents and workflows — 
 
 # Copilot Studio Builder
 
-Last refreshed: 2026-10-15 (see `knowledge/updates/`). The platform changes monthly. Mark
+Last refreshed: 2026-12-28 (see `knowledge/updates/`). The platform changes monthly. Mark
 preview features `(preview)`, and check Microsoft Learn's *What's new* before you commit a client
 design to a feature. Detailed feature notes are in `knowledge/features.md`.
 
@@ -14,7 +14,7 @@ design to a feature. Detailed feature notes are in `knowledge/features.md`.
 |---|---|
 | Purpose & audience | |
 | Shape | Conversational agent / autonomous agent / **workflow** (deterministic, with agent steps) / multi-agent |
-| Harness | **GitHub Copilot harness** (new experience: skills, memory, Work IQ, MCP/workflow tools; production-ready preview) vs **standard harness** (classic topics-heavy, GA). Pick the standard harness for GA-only client requirements. |
+| Harness | **Microsoft Copilot harness** (new experience: skills, memory, Work IQ, MCP/workflow tools; check Learn for current status), the **Customer Conversation harness** (GA, voice/chat contact-centre)  vs **standard harness** (classic topics-heavy, GA). Pick the standard harness for GA-only client requirements. |
 | Model | Default unless there's a reason. Options include GPT-5.x and Claude models; check data-residency for external models |
 | Channels | Teams / M365 Copilot / web (Entra SSO) / SMS / voice |
 | Knowledge | SharePoint, Dataverse tables, Azure SQL, files, websites, Fabric IQ / Foundry IQ (preview), Work IQ |
@@ -63,7 +63,7 @@ Write agent instructions under these headings: **Role**, **Scope** (what it does
   user's M365 data.
 - Long-running agent flows: use **asynchronous responses** to get past the two-minute limit.
 
-## 6. Skills (GitHub Copilot harness)
+## 6. Skills (Microsoft Copilot harness)
 - A skill is a zip with `SKILL.md`, `scripts/` (Python, run in the agent runtime) and `assets/`
   at the root, not nested in a folder. Use one for reusable expertise, or for file generation and
   processing that connectors can't do (Word/Excel/PDF output, charts).
@@ -79,10 +79,12 @@ Write agent instructions under these headings: **Role**, **Scope** (what it does
 - Fetch reference lists at runtime (e.g. Get items) rather than hardcoding them in prompts, so one
   list stays the single source of truth.
 - Turn citations on. SharePoint knowledge respects the signed-in user's permissions.
-- **Memory** (preview-era harness feature) stores per-user preferences, so consider privacy before enabling it.
+- **Memory** (GA, still preview in some regions) stores per-user preferences, so consider privacy before enabling it.
 
 ## 8. Tools
 - Agent flows and workflows: follow `powerautomate-standards`.
+- **Agent hooks:** to enforce a rule on every tool call (e.g. allow writes only to approved list IDs), use a pre-tool hook workflow returning `permissionDecision` / `permissionDecisionReason`. Status isn't stated in Devaney's post, so confirm on Learn first.
+- Autonomous options (preview): event/schedule **triggers**, an agent **account**, and MCP/A2A **publication channels**. Treat the agent's identity and permissions as a governance item.
 - MCP servers: prefer certified or well-maintained servers, and scope them to the minimum operations.
 - Connector tools: add only the operations needed, each with a description.
 - Computer use (GA): only where no API exists. Use pooled Cloud PCs, built-in credentials and audit logging.
@@ -94,7 +96,7 @@ Write agent instructions under these headings: **Role**, **Scope** (what it does
 - The VS Code Copilot Studio extension (GA) supports source-controlled authoring.
 
 ## 10. Testing and evaluation (always)
-- Use **agent evaluations** (GA): at least 20 test cases covering the happy path, edge cases,
+- Use **agent evaluations** (GA): import a CSV test set (question, expected response), choose the method (compare meaning for wording-tolerant checks) and set an explicit pass mark (e.g. 70/100). At least 20 test cases covering the happy path, edge cases,
   out-of-scope, ambiguous and adversarial/prompt-injection inputs, each tool, and **multi-turn** conversations.
 - Add the **content safety** test method for customer-facing agents.
 - Compare versions side by side before you publish, and automate evaluations through the connector
@@ -105,6 +107,7 @@ Write agent instructions under these headings: **Role**, **Scope** (what it does
 ## 11. Governance checklist
 - DLP allows the connectors and MCP servers used.
 - Entra Agent ID and Conditional Access are in place. Onboard to Agent 365 where the tenant uses it.
+- Embedded maker credential sharing controls and knowledge-source restrictions are set in the admin centre.
 - Image rendering and embedded-URL controls are set for the environment.
 - External model data-residency is accepted by the client.
 - Owners, support contact, credit budget and maintenance plan are documented.

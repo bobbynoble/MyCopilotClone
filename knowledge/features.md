@@ -3,12 +3,12 @@
 Maintained by `knowledge-refresh`. Status as of the date shown. Source: Microsoft Learn
 *What's new* unless noted. Always re-check before you commit a client design to a feature.
 
-| Feature | Status (as of 2026-10-15) | Since | Notes |
+| Feature | Status (as of 2026-12-28) | Since | Notes |
 |---|---|---|---|
-| New experience / GitHub Copilot harness | Production-ready preview | Jun 2026 | Enhanced orchestration runtime alongside the standard harness |
+| Microsoft Copilot harness (new experience; formerly noted as GitHub Copilot harness) | Production-ready preview (per Jun 2026 entry; check Learn) | Jun 2026 | Enhanced orchestration runtime alongside the standard harness |
 | Skills (SKILL.md + scripts + assets) | Harness feature | Jun 2026 | Reusable, exportable; Python runtime with 50+ packages (Devaney, Aug 2026) |
-| Memory | Harness feature | Jun 2026 | Per-user persistent context |
-| Work IQ | Harness feature / preview | Mar–Aug 2026 | Grounds agents in M365 mail, calendar, files and chats |
+| Memory | GA (rolling out; some regions preview) | Jun 2026 | Per-user persistent context |
+| Work IQ | GA; default on new Microsoft Copilot harness agents | Mar–Oct 2026 | Grounds agents in M365 data; write operations on by default, so review |
 | Connected agents (other agents) on the harness | Preview | Jun 2026 | Front-door agent pattern |
 | Agent-to-agent (A2A) protocol | GA | Apr 2026 | |
 | Workflow / MCP server as a tool (harness) | Preview | Jul 2026 | |
@@ -32,10 +32,25 @@ Maintained by `knowledge-refresh`. Status as of the date shown. Source: Microsof
 | Condition groups | Live | Jun 2026 | |
 | VS Code Copilot Studio extension | GA | Jan 2026 | |
 | Human review / request information action | Preview → in use | Nov 2025 | Devaney tutorial Sep 2026 |
+| Customer Conversation harness | GA | Oct–Nov 2026 | Speech/chat with escalation; Contact Center Intelligence portal |
+| Agent hooks | Status unstated | Nov 2026 | Pre-tool allow/deny via workflow (Devaney) |
+| Agent triggers / agent's own account | Preview | Oct 2026 | Autonomous runs; own Entra ID and mailbox |
+| MCP and A2A publication channels | Preview | Oct 2026 | Expose agent to other tools |
+| Marketplace-shared skills | Preview | Oct 2026 | |
+| Upgrade standard-harness agent to Microsoft Copilot harness | Preview | Oct 2026 | Migration report |
+| Task agents | Released | Nov 2026 | |
+| Success criteria for inline workflow agents | Preview | Nov 2026 | |
+| Embedded maker credential sharing controls | Released | Nov 2026 | Per environment |
+| Copilot Studio MCP | Released | Oct 2026 | |
+| WhatsApp via ACS channel | Closed to new agents from 23 Oct 2026 | Oct 2026 | |
 
 ## Devaney build patterns (recent)
 | Date | Pattern | Link |
 |---|---|---|
+| 2026-12-14 | Evaluations with a CSV test set and compare-meaning | https://www.matthewdevaney.com/test-your-agent-with-evaluations-in-copilot-studio/ |
+| 2026-11-29 | Agent 365 for governing agents, including non-Microsoft | https://www.matthewdevaney.com/turn-shadow-agents-into-governed-coworkers-with-agent-365/ |
+| 2026-11-22 | MCP server in a declarative agent (Agents Toolkit) | https://www.matthewdevaney.com/m365-agents-toolkit-connect-mcp-server-to-declarative-agent/ |
+| 2026-11-09 | Agent hooks (pre-tool allow/deny) | https://www.matthewdevaney.com/how-to-use-agent-hooks-in-copilot-studio/ |
 | 2026-10-11 | Extract node: document fields into a SharePoint library | https://www.matthewdevaney.com/how-to-extract-data-from-pdfs-word-excel-in-copilot-studio/ |
 | 2026-09-27 | Human review on AI decisions with an audit trail | https://www.matthewdevaney.com/copilot-studio-ask-for-human-review-on-ai-decisions/ |
 | 2026-09-13 | Multi-agent workflows: narrow agents, parallel branches, deterministic rules | https://www.matthewdevaney.com/how-to-build-multi-agent-workflows-in-copilot-studio/ |
