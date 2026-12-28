@@ -60,3 +60,8 @@ Lead with blocking issues; finish with a short summary and recommended next step
 - Prefer Power Platform Pipelines or GitHub Actions / Azure DevOps (Power Platform Build Tools).
 - Use a deployment settings file for env var values + connection references:
   `pac solution create-settings --solution-zip <zip> --settings-file settings.json`
+
+## Model-driven app checks (added 2026-12-28)
+- Decide which solution owns each dependency (tables, forms, views, dashboards); don't pull everything into one solution.
+- Validate with the modern app designer (classic designer workflows are deprecated).
+- Test the managed build in a separate environment, including upgrade from the prior version and non-admin personas.
